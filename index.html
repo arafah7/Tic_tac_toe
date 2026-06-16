@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TicTac Online</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Live multiplayer</p>
+          <h1>TicTac Online</h1>
+          <p class="lede">Create a profile, join the queue, and play classic tic-tac-toe against another person in real time.</p>
+        </div>
+        <div class="status-pill" id="connectionStatus">Connecting</div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel profile-panel">
+          <div class="panel-heading">
+            <h2>Profile</h2>
+            <span id="profileBadge">Guest</span>
+          </div>
+          <form id="profileForm" class="profile-form">
+            <label>
+              Display name
+              <input id="nameInput" name="name" maxlength="24" autocomplete="nickname" placeholder="Safa">
+            </label>
+            <label>
+              Avatar
+              <select id="avatarInput" name="avatar">
+                <option value="X">X</option>
+                <option value="O">O</option>
+                <option value="A">A</option>
+                <option value="#">#</option>
+                <option value="+">+</option>
+              </select>
+            </label>
+            <button type="submit">Save profile</button>
+          </form>
+          <div class="profile-card" id="profileCard">
+            <div class="avatar">?</div>
+            <div>
+              <strong>No profile yet</strong>
+              <span>Create one to play online.</span>
+            </div>
+          </div>
+          <button class="secondary" id="queueButton" disabled>Join online queue</button>
+        </aside>
+
+        <section class="game-panel">
+          <div class="game-topbar">
+            <div>
+              <p class="eyebrow">Current match</p>
+              <h2 id="gameTitle">Waiting for players</h2>
+            </div>
+            <button class="secondary" id="leaveButton" disabled>Leave queue</button>
+          </div>
+          <div class="players-row">
+            <div class="player-slot" id="playerX">
+              <span class="mark">X</span>
+              <strong>Open</strong>
+              <small>Player X</small>
+            </div>
+            <div class="turn-indicator" id="turnIndicator">-</div>
+            <div class="player-slot" id="playerO">
+              <span class="mark">O</span>
+              <strong>Open</strong>
+              <small>Player O</small>
+            </div>
+          </div>
+          <div class="board" id="board" aria-label="Tic tac toe board"></div>
+          <p class="message" id="message">Create a profile and jump into the queue.</p>
+        </section>
+
+        <aside class="panel side-panel">
+          <div class="panel-heading">
+            <h2>Leaderboard</h2>
+            <span id="onlineCount">0 online</span>
+          </div>
+          <ol class="leaderboard" id="leaderboard"></ol>
+          <div class="panel-heading lower">
+            <h2>Live Rooms</h2>
+            <span id="waitingCount">0 waiting</span>
+          </div>
+          <div class="rooms" id="rooms"></div>
+        </aside>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
